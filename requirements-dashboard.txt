@@ -1,0 +1,3 @@
+-r requirements-coletor.txt
+pandas
+streamlit
