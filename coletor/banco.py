@@ -419,7 +419,7 @@ def buscar_evento(caminho: CaminhoBanco, evento_id: int) -> Optional[Dict[str, A
     return None if linha is None else dict(linha)
 
 
-PeriodictidadeConsumo = ("DIARIO", "SEMANAL", "MENSAL")
+PeriodicidadeConsumo = ("DIARIO", "SEMANAL", "MENSAL")
 
 
 def inserir_consumo_energia(
@@ -446,7 +446,7 @@ def inserir_consumo_energia(
     Raises:
         ValueError: se periodicidade, consumo ou leitura forem inválidos.
     """
-    if periodicidade not in PeriodictidadeConsumo:
+    if periodicidade not in PeriodicidadeConsumo:
         raise ValueError("Periodicidade inválida: {}".format(periodicidade))
     if not isinstance(consumo_kwh, (int, float)) or consumo_kwh < 0:
         raise ValueError("O consumo em kWh deve ser maior ou igual a zero.")
@@ -495,7 +495,7 @@ def listar_consumo_energia(
     Raises:
         ValueError: se a periodicidade não for aceita.
     """
-    if periodicidade is not None and periodicidade not in PeriodictidadeConsumo:
+    if periodicidade is not None and periodicidade not in PeriodicidadeConsumo:
         raise ValueError("Periodicidade inválida: {}".format(periodicidade))
 
     consulta = "SELECT * FROM consumo_energia"
